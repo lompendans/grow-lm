@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+*.token
+.huggingface/
+
+# Data & training artifacts (too large for git; weights go to releases / Hugging Face)
+data/
+checkpoints/
+runs/
+wandb/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
