@@ -1,0 +1,8 @@
+# Install PyTorch with CUDA first (see README), then: pip install -r requirements.txt
+torch>=2.4
+numpy
+tokenizers>=0.19
+datasets>=3.0
+safetensors
+pyyaml
+tqdm

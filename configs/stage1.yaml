@@ -1,0 +1,29 @@
+# Stage 1 — ~1.8M params, trained from scratch on TinyStories.
+#   python train.py --config configs/stage1.yaml --out checkpoints/stage1
+#
+# Most of the params at this size are the 8192x128 embedding table; the
+# transformer itself is ~0.8M. That ratio flips as the model grows.
+
+model:
+  vocab_size: 8192      # must match tokenizer/tokenizer.json
+  d_model: 128
+  n_layers: 4
+  head_dim: 32          # fixed forever: width grows by adding heads
+  max_seq_len: 512      # RoPE has no hard limit; this caps generation context
+  tie_embeddings: true
+
+train:
+  data_dir: data/tinystories
+  seq_len: 256
+  batch_size: 64
+  grad_accum: 2         # 64 * 2 * 256 = 32k tokens per step
+  max_steps: 3000       # ~98M tokens
+  lr: 2.0e-3            # tiny models like high learning rates
+  min_lr: 2.0e-4
+  warmup_steps: 200
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_interval: 250
+  eval_iters: 50
+  log_interval: 50
+  dtype: bf16

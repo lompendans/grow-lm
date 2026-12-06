@@ -1,0 +1,22 @@
+# Stage 2 — stage 1 grown deeper (4 -> 8 layers, ~2.6M params).
+#   python grow.py --from checkpoints/stage1 --out checkpoints/stage2-init --layers 8
+#   python train.py --config configs/stage2.yaml --init-from checkpoints/stage2-init --out checkpoints/stage2
+#
+# No `model:` section: the shape comes from the grown checkpoint.
+# Short warmup because the optimizer state is fresh after growing.
+
+train:
+  data_dir: data/tinystories
+  seq_len: 256
+  batch_size: 64
+  grad_accum: 2
+  max_steps: 4000
+  lr: 1.5e-3
+  min_lr: 1.5e-4
+  warmup_steps: 100
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_interval: 250
+  eval_iters: 50
+  log_interval: 50
+  dtype: bf16
