@@ -1,5 +1,11 @@
 # grow-lm
 
+<!-- params:start (updated by update_readme.py — don't edit by hand) -->
+![parameters](https://img.shields.io/badge/parameters-0-blue)
+
+**Current model:** 0 parameters — no checkpoint trained yet.
+<!-- params:end -->
+
 A tiny open-source language model that **grows** — trained from scratch on a single consumer GPU (RTX 4070, 12 GB), starting at ~1M parameters and expanding stage by stage.
 
 Instead of training one big model at once, grow-lm starts very small and repeatedly:
@@ -25,6 +31,7 @@ python prepare_data.py --dataset tinystories
 # 3. Stage 1: ~1.8M params from scratch
 python train.py --config configs/stage1.yaml --out checkpoints/stage1
 python sample.py --ckpt checkpoints/stage1 --prompt "Once upon a time"
+python update_readme.py --ckpt checkpoints/stage1   # update the parameter count above
 
 # 4. Grow it (4 -> 8 layers) and keep training
 python grow.py --from checkpoints/stage1 --out checkpoints/stage2-init --layers 8
