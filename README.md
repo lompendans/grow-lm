@@ -1,9 +1,9 @@
 # grow-lm
 
 <!-- params:start (updated by update_readme.py — don't edit by hand) -->
-![parameters](https://img.shields.io/badge/parameters-2.66M-blue)
+![parameters](https://img.shields.io/badge/parameters-8.52M-blue)
 
-**Current model:** 2,656,384 parameters (2.66M) — `stage2`: 8 layers, d_model 128, 4 heads, trained on 229M tokens.
+**Current model:** 8,524,032 parameters (8.52M) — `stage3`: 8 layers, d_model 256, 8 heads, trained on 426M tokens.
 <!-- params:end -->
 
 A tiny open-source language model that **grows** — trained from scratch on a single consumer GPU (RTX 4070, 12 GB), starting at ~1M parameters and expanding stage by stage.
@@ -16,7 +16,7 @@ Instead of training one big model at once, grow-lm starts very small and repeate
 
 Every stage is released, so you can download any point on the growth path, compare them, or continue growing it yourself.
 
-> **Status:** 🌿 Stage 2 trained (2.66M params, val loss 1.82). Weights not released yet.
+> **Status:** 🌳 Stage 3 trained (8.52M params, val loss 1.59). Weights not released yet.
 
 ## Quick start
 
@@ -68,7 +68,7 @@ Both growth operations are **function-preserving**: the grown model gives exactl
 |---|---|---|---|
 | 1 | ~1.8M | TinyStories | minutes |
 | 2 | ~2.6M (deeper) | TinyStories | ~30 min |
-| 3 | ~10M (wider) | TinyStories | 1–2 h |
+| 3 | ~8.5M (wider) | TinyStories | ~20 min |
 | 4 | ~30M | FineWeb-Edu | hours |
 | 5 | ~125M | FineWeb-Edu | 1–2 days |
 | 6 | ~350M+ | FineWeb-Edu | weeks |

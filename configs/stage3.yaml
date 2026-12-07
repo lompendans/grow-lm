@@ -1,0 +1,22 @@
+# Stage 3 — stage 2 grown wider (d_model 128 -> 256, 4 -> 8 heads, ~8.5M params).
+#   python grow.py --from checkpoints/stage2 --out checkpoints/stage3-init --d-model 256
+#   python train.py --config configs/stage3.yaml --init-from checkpoints/stage3-init --out checkpoints/stage3
+#
+# Lower peak LR than stages 1-2: the model is ~3x bigger, and the new heads /
+# FFN units start random, so a gentler warmup avoids disturbing what it knows.
+
+train:
+  data_dir: data/tinystories
+  seq_len: 256
+  batch_size: 64
+  grad_accum: 2         # 32k tokens per step
+  max_steps: 6000       # ~197M tokens
+  lr: 1.0e-3
+  min_lr: 1.0e-4
+  warmup_steps: 200
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_interval: 500
+  eval_iters: 50
+  log_interval: 100
+  dtype: bf16
