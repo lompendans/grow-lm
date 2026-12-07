@@ -1,9 +1,9 @@
 # grow-lm
 
 <!-- params:start (updated by update_readme.py — don't edit by hand) -->
-![parameters](https://img.shields.io/badge/parameters-0-blue)
+![parameters](https://img.shields.io/badge/parameters-1.85M-blue)
 
-**Current model:** 0 parameters — no checkpoint trained yet.
+**Current model:** 1,852,544 parameters (1.85M) — `stage1`: 4 layers, d_model 128, 4 heads, trained on 98.3M tokens.
 <!-- params:end -->
 
 A tiny open-source language model that **grows** — trained from scratch on a single consumer GPU (RTX 4070, 12 GB), starting at ~1M parameters and expanding stage by stage.
@@ -16,7 +16,7 @@ Instead of training one big model at once, grow-lm starts very small and repeate
 
 Every stage is released, so you can download any point on the growth path, compare them, or continue growing it yourself.
 
-> **Status:** 🌱 Training pipeline ready. No checkpoints released yet.
+> **Status:** 🌱 Stage 1 trained (1.85M params, val loss 2.00). Weights not released yet.
 
 ## Quick start
 
